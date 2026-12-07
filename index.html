@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transformaciones trigonométricas · Juego</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eef2fb;color:#1f2a44}
+header{background:linear-gradient(135deg,#3b4cca,#7b3fe4);color:#fff;padding:18px 14px;text-align:center}
+header h1{margin:0;font-size:1.3rem}header p{margin:4px 0 0;font-size:.9rem;opacity:.9}
+main{max-width:760px;margin:14px auto;padding:0 12px}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px #0001}
+h2{margin:0 0 8px;font-size:1.1rem}ol{padding-left:20px;margin:6px 0}li{margin:5px 0}
+.btn{display:block;width:100%;padding:12px;border:2px solid #c9d2f0;background:#fff;border-radius:10px;font-size:1rem;text-align:left;cursor:pointer;margin:7px 0;color:inherit}
+.btn:hover:not(:disabled){border-color:#3b4cca;background:#f2f4ff}
+.go{background:#3b4cca;color:#fff;border-color:#3b4cca;text-align:center;font-weight:bold}.go:hover:not(:disabled){background:#2f3fb0;color:#fff}
+.ok{background:#d9f5df!important;border-color:#2e9e4a!important}.no{background:#fde0e0!important;border-color:#d33!important}
+.top{display:flex;justify-content:space-between;font-size:.9rem;font-weight:bold;margin-bottom:8px}
+.bar{height:8px;background:#dde3f5;border-radius:6px;overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;background:#7b3fe4}
+.stem{font-size:1.15rem;margin:8px 0 10px;line-height:1.7}.stem b{display:inline-block;color:#3b4cca}
+.tag{display:inline-block;font-size:.75rem;background:#ffe9a8;border-radius:8px;padding:2px 8px;margin-bottom:4px}
+.fb{margin-top:8px;padding:10px;border-radius:10px;background:#f5f0ff;font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 3px}.fr i{font-style:normal;padding:0 4px;line-height:1.3}.fr i:first-child{border-bottom:1.5px solid currentColor}
+.rv{border-left:5px solid #ccc;padding:8px 10px;margin:8px 0;background:#fafbff;border-radius:6px}.rv.ok{border-color:#2e9e4a}.rv.no{border-color:#d33}
+.big{font-size:3rem;text-align:center}.c{text-align:center}small{color:#556}
+</style></head><body>
+<header><h1>🎯 Transformaciones trigonométricas</h1><p>Suma/diferencia ⇄ producto · 3.° de secundaria</p></header>
+<main id="app"></main>
+<script>
+var Q={"A":[{"q":"Transforma a producto:","e":"sen 80° + sen 40°","a":"2 sen 60° · cos 20°","w":["2 cos 60° · sen 20°","sen 120°","2 sen 120° · cos 40°","2 cos 60° · cos 20°"],"h":"senA + senB = 2·sen((A+B)/2)·cos((A−B)/2)"},{"q":"Transforma a producto:","e":"cos 70° − cos 20°","a":"−2 sen 45° · sen 25°","w":["2 sen 45° · sen 25°","−2 cos 45° · cos 25°","2 cos 45° · cos 25°","cos 50°"],"h":"cosA − cosB = −2·sen((A+B)/2)·sen((A−B)/2)"},{"q":"Calcula sin calculadora:","e":"sen 75° − sen 15°","a":"{√2|2}","w":["{√6|2}","{√3|2}","{1|2}","√2"],"h":"senA − senB = 2·cos((A+B)/2)·sen((A−B)/2)"},{"q":"Simplifica:","e":"{sen 5x + sen 3x|cos 5x + cos 3x}","a":"tan 4x","w":["tan 2x","cot 4x","tan 8x","1"],"h":"Suma → producto arriba y abajo; se cancela el factor común y queda tan"},{"q":"Calcula el valor de:","e":"cos 40° + sen 10°","a":"cos 20°","w":["2 cos 20°","sen 50°","cos 50°","√3 cos 20°"],"h":"senθ = cos(90°−θ): pásalo a cos + cos y usa cosA + cosB = 2·cos((A+B)/2)·cos((A−B)/2)"},{"q":"¿A cuál de estas expresiones es igual a 2 · sen A · cos B?","e":"","a":"sen(A + B) + sen(A − B)","w":["sen(A + B) − sen(A − B)","cos(A + B) + cos(A − B)","sen(A + B) · sen(A − B)","cos(A − B) − cos(A + B)"],"h":"2·senA·cosB = sen(A+B) + sen(A−B)"},{"q":"Transforma a suma o diferencia:","e":"2 sen 40° · sen 10°","a":"cos 30° − cos 50°","w":["cos 50° − cos 30°","cos 30° + cos 50°","sen 50° + sen 30°","cos 40° − cos 10°"],"h":"2·senA·senB = cos(A−B) − cos(A+B)"},{"q":"Transforma a suma o diferencia:","e":"2 sen 6x · cos 2x","a":"sen 8x + sen 4x","w":["sen 8x − sen 4x","sen 4x − sen 8x","cos 8x + cos 4x","sen 12x"],"h":"2·senA·cosB = sen(A+B) + sen(A−B)"},{"q":"Calcula el valor exacto de:","e":"2 sen 45° · cos 15°","a":"{√3 + 1|2}","w":["{√3|2}","{1|2}","√3 + 1","{√3 − 1|2}"],"h":"2·senA·cosB = sen(A+B) + sen(A−B)"},{"q":"Reduce:","e":"√3 · sen 10° + sen 20°","a":"cos 50°","w":["cos 70°","sen 50°","√3 · cos 50°","cos 40°"],"h":"√3·senθ = 2·sen60°·senθ = cos(θ−60°) − cos(θ+60°); y senφ = cos(90°−φ)"}],"B":[{"q":"Calcula el valor de:","e":"cos 100° + cos 20°","a":"cos 40°","w":["2 cos 40°","√3 cos 40°","cos 120°","cos 60°"],"h":"cosA + cosB = 2·cos((A+B)/2)·cos((A−B)/2)"},{"q":"Transforma a producto:","e":"sen 75° − sen 35°","a":"2 cos 55° · sen 20°","w":["2 sen 55° · cos 20°","sen 40°","−2 sen 55° · sen 20°","2 cos 55° · cos 20°"],"h":"senA − senB = 2·cos((A+B)/2)·sen((A−B)/2)"},{"q":"Calcula sin calculadora:","e":"cos 75° + cos 15°","a":"{√6|2}","w":["{√2|2}","{√3|2}","{1|2}","√6"],"h":"cosA + cosB = 2·cos((A+B)/2)·cos((A−B)/2)"},{"q":"Simplifica:","e":"{sen 9x + sen 5x|cos 9x + cos 5x}","a":"tan 7x","w":["tan 2x","cot 7x","tan 14x","1"],"h":"Suma → producto arriba y abajo; se cancela el factor común y queda tan"},{"q":"Calcula el valor de:","e":"cos 20° + sen 50°","a":"√3 cos 10°","w":["cos 10°","2 cos 10°","cos 30°","√3 sen 10°"],"h":"senθ = cos(90°−θ): pásalo a cos + cos y usa cosA + cosB = 2·cos((A+B)/2)·cos((A−B)/2)"},{"q":"¿A cuál de estas expresiones es igual a 2 · sen A · sen B?","e":"","a":"cos(A − B) − cos(A + B)","w":["cos(A + B) − cos(A − B)","cos(A + B) + cos(A − B)","sen(A + B) + sen(A − B)","sen(A − B) − sen(A + B)"],"h":"2·senA·senB = cos(A−B) − cos(A+B)"},{"q":"Transforma a suma o diferencia:","e":"2 cos 70° · cos 10°","a":"cos 80° + cos 60°","w":["cos 80° − cos 60°","cos 60° − cos 80°","cos 140°","sen 80° + sen 60°"],"h":"2·cosA·cosB = cos(A+B) + cos(A−B)"},{"q":"Transforma a suma o diferencia:","e":"2 sen 9x · cos 4x","a":"sen 13x + sen 5x","w":["sen 13x − sen 5x","sen 5x − sen 13x","cos 13x + cos 5x","sen 36x"],"h":"2·senA·cosB = sen(A+B) + sen(A−B)"},{"q":"Calcula el valor exacto de:","e":"2 sen 60° · cos 30°","a":"{3|2}","w":["1","{√3|2}","√3","{1|2}"],"h":"2·senA·cosB = sen(A+B) + sen(A−B)"},{"q":"Reduce:","e":"√3 · sen 5° + sen 25°","a":"cos 55°","w":["cos 35°","sen 55°","√3 · cos 55°","cos 65°"],"h":"√3·senθ = 2·sen60°·senθ = cos(θ−60°) − cos(θ+60°); y senφ = cos(90°−φ)"}]},app=document.getElementById('app'),L='ABCDE',st={};
+function fr(s){return s.replace(/\{([^{}|]*)\|([^{}]*)\}/g,'<span class="fr"><i>$1</i><i>$2</i></span>')}
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function home(){app.innerHTML='<div class="card"><h2>🧭 ¿Cómo se juega? (dinámica para los chicos)</h2><ol>'+
+'<li><b>Elige tu fila</b> (A, B o las 20 preguntas) y pulsa jugar.</li>'+
+'<li><b>Ten a la mano tu cuaderno:</b> resuelve cada ejercicio primero en tu hoja, como en el examen. ¡No adivines!</li>'+
+'<li><b>Marca la alternativa.</b> Verde = correcta, roja = incorrecta. Después lee la pista de la fórmula.</li>'+
+'<li><b>Puntos:</b> +10 por acierto y +2 de bono por cada acierto seguido (racha, hasta +10).</li>'+
+'<li>Las preguntas con ⭐ son de <b>nivel intermedio</b>: ¡tómate tu tiempo!</li>'+
+'<li><b>Al final</b> verás tu medalla y todos los ejercicios con su respuesta correcta para corregir tu cuaderno.</li>'+
+'<li>Las alternativas <b>cambian de lugar</b> en cada partida: juega las veces que quieras hasta lograr el 🏆.</li></ol>'+
+'<p><b>👥 Variante en parejas:</b> uno resuelve y el otro verifica en su cuaderno; cambian de rol en cada pregunta. Gana la pareja con más puntos.</p></div>'+
+'<div class="card"><h2>Elige cómo jugar</h2><button class="btn go" onclick="play(\'A\')">Fila A · 10 preguntas</button><button class="btn go" onclick="play(\'B\')">Fila B · 10 preguntas</button><button class="btn go" onclick="play(\'AB\')">Las 20 preguntas (A + B)</button></div>'}
+function play(m){var l=m==='AB'?Q.A.map(function(q,i){return [q,i]}).concat(Q.B.map(function(q,i){return [q,i]})):Q[m].map(function(q,i){return [q,i]});
+st={l:l.map(function(p){var q=p[0],o=sh([q.a].concat(q.w));return{q:q.q,e:q.e,h:q.h,o:o,c:o.indexOf(q.a),a:q.a,mid:p[1]%5===4}}),i:0,s:0,r:0,log:[]};show()}
+function show(){var x=st.l[st.i],n=st.l.length;
+app.innerHTML='<div class="card"><div class="top"><span>Pregunta '+(st.i+1)+' / '+n+'</span><span>⭐ '+st.s+' pts · 🔥 '+st.r+'</span></div><div class="bar"><i style="width:'+(st.i/n*100)+'%"></i></div>'+
+(x.mid?'<span class="tag">⭐ Nivel intermedio</span>':'')+'<div class="stem">'+x.q+(x.e?' <b>'+fr(x.e)+'</b>':'')+'</div>'+
+x.o.map(function(t,k){return'<button class="btn" onclick="pick('+k+')"><b>'+L[k]+')</b> '+fr(t)+'</button>'}).join('')+'<div id="fb"></div></div>'}
+function pick(k){var x=st.l[st.i],ok=k===x.c,bs=document.querySelectorAll('.btn');
+bs.forEach(function(b,j){b.disabled=true;if(j===x.c)b.classList.add('ok');else if(j===k)b.classList.add('no')});
+if(ok){st.r++;st.s+=10+Math.min(st.r-1,5)*2}else st.r=0;
+st.log.push({ok:ok,p:x.o[k]});
+document.getElementById('fb').innerHTML='<div class="fb">'+(ok?'✅ <b>¡Correcto!</b>':'❌ <b>Casi.</b> La respuesta era <b>'+L[x.c]+') '+fr(x.a)+'</b>')+(x.h?'<br>💡 '+x.h:'')+'</div><button class="btn go" onclick="nxt()">'+(st.i+1<st.l.length?'Siguiente →':'Ver resultados 🏁')+'</button>'}
+function nxt(){st.i++;st.i<st.l.length?show():end()}
+function end(){var n=st.l.length,ok=st.log.filter(function(l){return l.ok}).length,p=ok/n,m=p>=.9?['🏆','¡Maestro de las transformaciones!']:p>=.7?['🥇','¡Muy bien, casi perfecto!']:p>=.5?['🥈','Vas bien: repasa las fórmulas y vuelve a jugar.']:['🥉','Sigue practicando: ¡tú puedes!'];
+app.innerHTML='<div class="card c"><div class="big">'+m[0]+'</div><h2>'+m[1]+'</h2><p>Aciertos: <b>'+ok+' / '+n+'</b> · Puntos: <b>'+st.s+'</b></p><button class="btn go" onclick="play(\''+(n===20?'AB':'A')+'\')">🔁 Jugar otra vez (opciones nuevas)</button><button class="btn" onclick="home()">🏠 Volver al inicio</button></div>'+
+'<div class="card"><h2>📝 Ejercicios con su respuesta</h2><small>Compara con tu cuaderno y corrige tus errores.</small>'+
+st.l.map(function(x,i){var g=st.log[i];return'<div class="rv '+(g.ok?'ok':'no')+'"><b>'+(i+1)+'.</b> '+x.q+(x.e?' <b>'+fr(x.e)+'</b>':'')+'<br>'+(g.ok?'✅ Tu respuesta: ':'❌ Tu respuesta: ')+fr(g.p)+(g.ok?'':'<br>✔️ Correcta: <b>'+fr(x.a)+'</b>')+(x.h?'<br><small>💡 '+x.h+'</small>':'')+'</div>'}).join('')+'</div>';window.scrollTo(0,0)}
+home();
+</script></body></html>
